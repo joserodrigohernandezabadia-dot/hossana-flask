@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo - Hossana Cosméticos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f8f9fa;
+        }
+        header {
+            background: #ff4081;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .producto {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .producto img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        .producto h3 {
+            margin: 10px 0 5px;
+            color: #333;
+        }
+        .producto p {
+            margin: 5px 0;
+            color: #555;
+        }
+        .precio {
+            font-weight: bold;
+            font-size: 18px;
+            color: #ff4081;
+        }
+        .btn-whatsapp {
+            display: inline-block;
+            margin-top: 10px;
+            background: #25D366;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✨ Hossana Cosméticos ✨</h1>
+        <p>Descubre nuestras novedades y compra fácilmente</p>
+    </header>
+
+    <div class="catalogo">
+        {% for producto in productos %}
+        <div class="producto">
+            <img src="{{ url_for('static', filename='uploads/' + producto['imagen']) }}" alt="{{ producto['nombre'] }}">
+            <h3>{{ producto['nombre'] }}</h3>
+            <p>{{ producto['descripcion'] }}</p>
+            <p class="precio">${{ producto['precio'] }} MXN</p>
+            <a class="btn-whatsapp" 
+               href="https://wa.me/5219631268747?text=Hola,%20me%20interesa%20el%20producto:%20{{ producto['nombre'] }}" 
+               target="_blank">
+               Comprar por WhatsApp
+            </a>
+        </div>
+        {% else %}
+        <p style="grid-column: 1 / -1; text-align:center;">No hay productos disponibles aún.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
